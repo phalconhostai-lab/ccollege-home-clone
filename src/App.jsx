@@ -1,10 +1,4 @@
-const topLinks = [
-  'นักศึกษาปัจจุบัน',
-  'บุคลากร',
-  'ศิษย์เก่า',
-  'ผู้ปกครอง',
-  'สถานประกอบการ',
-]
+const quickAudience = ['นักศึกษาปัจจุบัน', 'บุคลากร', 'ศิษย์เก่า', 'ผู้ปกครอง', 'สถานประกอบการ']
 
 const navItems = [
   'หน้าหลัก',
@@ -20,122 +14,225 @@ const navItems = [
   'สมัครเรียน',
 ]
 
+const heroSlides = [
+  'https://www.ccollege.net/wp-content/uploads/2026/02/national-champions-2569-3.jpg',
+  'https://www.ccollege.net/wp-content/uploads/2026/02/banner-2569-it-champion.jpg',
+  'https://www.ccollege.net/wp-content/uploads/2026/02/banner-it-color-3.jpg',
+]
+
 const cards = [
   {
-    title: 'แผนกวิชาช่างยนต์ คว้ารางวัลระดับชาติ',
+    title: 'แผนกวิชาเทคนิคพื้นฐาน เปิดรับสมัครนักศึกษาใหม่',
     date: '20 ก.พ. 2569',
-    image:
-      'https://www.ccollege.net/wp-content/uploads/2025/11/%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B1%E0%B8%A2-%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%AD%E0%B8%81-1.png',
+    image: 'https://www.ccollege.net/wp-content/uploads/2025/11/นายรณชัย-กลางเอก-1.png',
   },
   {
-    title: 'กิจกรรมพัฒนาศักยภาพนักศึกษา ประจำภาคเรียน',
+    title: 'ประชาสัมพันธ์กิจกรรมการแข่งขันทักษะวิชาชีพ',
+    date: '18 ก.พ. 2569',
+    image:
+      'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
+    title: 'ประกาศจัดซื้อจัดจ้างและข่าวสารงานพัสดุ',
     date: '15 ก.พ. 2569',
-    image:
-      'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    title: 'ประกาศรับสมัครนักศึกษาใหม่ รอบทั่วไป',
-    date: '10 ก.พ. 2569',
     image:
       'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
   },
 ]
 
+function TopBar() {
+  return (
+    <div className="border-b border-slate-200 bg-[#f8fafc] text-[13px] text-slate-600">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 md:px-4">
+        <span className="whitespace-nowrap">📞 044-812-076</span>
+        <span className="whitespace-nowrap">✉️ admin@ccollege.ac.th</span>
+        <span className="whitespace-nowrap">📍 260 หมู่ที่ 4 ต.ในเมือง อ.เมือง จ.ชัยภูมิ 36000</span>
+        <div className="ml-auto hidden items-center gap-4 lg:flex">
+          {quickAudience.map((item) => (
+            <a key={item} href="#" className="hover:text-sky-700">
+              {item}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function HeaderBrand() {
+  return (
+    <div className="bg-white">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-3 py-4 md:px-4 md:py-5">
+        <div className="flex min-w-0 items-center gap-3 md:gap-4">
+          <img
+            src="https://www.ccollege.net/wp-content/uploads/2025/11/Screenshot-2568-11-16-at-19.26.15-100x100.png"
+            alt="ตราวิทยาลัยเทคนิคชัยภูมิ"
+            className="h-12 w-12 rounded-full border border-slate-200 md:h-16 md:w-16"
+          />
+          <div className="min-w-0">
+            <h1 className="truncate text-xl font-extrabold text-[#0f5f87] md:text-[44px] md:leading-none">
+              วิทยาลัยเทคนิคชัยภูมิ
+            </h1>
+            <p className="hidden text-sm text-slate-600 md:block">
+              สำนักงานคณะกรรมการการอาชีวศึกษา กระทรวงศึกษาธิการ
+            </p>
+          </div>
+        </div>
+
+        <div className="hidden items-center gap-2 text-2xl text-slate-500 md:flex">
+          {['📘', '▶️', '💬', '🎵'].map((icon, i) => (
+            <button
+              key={i}
+              className="grid h-10 w-10 place-items-center rounded-md border border-slate-200 bg-white hover:bg-slate-50"
+              type="button"
+            >
+              {icon}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MainNav() {
+  return (
+    <nav className="bg-[#0a77ab] text-white shadow-sm">
+      <div className="mx-auto max-w-[1240px] px-3 md:px-4">
+        <div className="-mx-1 flex overflow-x-auto whitespace-nowrap py-3 text-[15px] font-semibold md:mx-0 md:flex-wrap md:gap-2 md:overflow-visible md:py-0">
+          {navItems.map((item) => (
+            <a
+              key={item}
+              href="#"
+              className="inline-flex items-center rounded-md px-3 py-2 transition hover:bg-white/15"
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-white">
+      <div className="relative mx-auto max-w-[1240px] px-3 pb-3 pt-0 md:px-4 md:pb-4">
+        <div className="relative min-h-[320px] overflow-hidden md:min-h-[560px]">
+          <img
+            src={heroSlides[0]}
+            alt="แบนเนอร์หน้าแรก"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-black/10 to-transparent" />
+
+          <button className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/35 px-3 py-2 text-xl text-white backdrop-blur hover:bg-black/45 md:left-4" type="button">
+            ‹
+          </button>
+          <button className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/35 px-3 py-2 text-xl text-white backdrop-blur hover:bg-black/45 md:right-4" type="button">
+            ›
+          </button>
+
+          <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2 md:bottom-5">
+            {heroSlides.map((_, i) => (
+              <span
+                key={i}
+                className={`h-2.5 w-2.5 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/50'}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function NewsSection() {
+  return (
+    <section className="mx-auto max-w-[1240px] px-3 pb-10 pt-6 md:px-4 md:pb-14 md:pt-8">
+      <div className="mb-5 flex items-end justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">ข่าวสารและกิจกรรม</h2>
+          <p className="mt-1 text-sm text-slate-600 md:text-base">
+            รวมข่าวประกาศต่างๆ เช่น ข่าวประชาสัมพันธ์ทั่วไป กิจกรรมนักเรียน/นักศึกษา และจัดซื้อจัดจ้าง
+          </p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {cards.map((card) => (
+          <article
+            key={card.title}
+            className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <img src={card.image} alt={card.title} className="h-44 w-full object-cover md:h-52" />
+            <div className="space-y-2 p-4">
+              <p className="text-xs font-medium uppercase tracking-wide text-sky-700">{card.date}</p>
+              <h3 className="line-clamp-2 text-base font-bold text-slate-900 md:text-lg">{card.title}</h3>
+              <a href="#" className="inline-block text-sm font-semibold text-sky-700 hover:text-sky-800">
+                อ่านเพิ่มเติม →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="bg-[#0f172a] text-slate-200">
+      <div className="mx-auto grid max-w-[1240px] gap-8 px-3 py-8 md:grid-cols-4 md:px-4">
+        <div>
+          <h4 className="mb-3 text-base font-bold">เกี่ยวกับเรา</h4>
+          <ul className="space-y-2 text-sm text-slate-300">
+            <li>ประวัติวิทยาลัย</li>
+            <li>คณะผู้บริหาร</li>
+            <li>แผนยุทธศาสตร์</li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="mb-3 text-base font-bold">หลักสูตร</h4>
+          <ul className="space-y-2 text-sm text-slate-300">
+            <li>ระดับ ปวช.</li>
+            <li>ระดับ ปวส.</li>
+            <li>ทวิภาคี</li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="mb-3 text-base font-bold">ติดต่อ</h4>
+          <ul className="space-y-2 text-sm text-slate-300">
+            <li>โทร: 044-812-076</li>
+            <li>อีเมล: admin@ccollege.ac.th</li>
+            <li>ชัยภูมิ 36000</li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="mb-3 text-base font-bold">สมัครเรียน</h4>
+          <p className="text-sm text-slate-300">เปิดรับสมัครนักศึกษาใหม่ทุกระดับชั้น</p>
+          <button className="mt-4 rounded-md bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500" type="button">
+            สมัครออนไลน์
+          </button>
+        </div>
+      </div>
+      <div className="border-t border-white/10 py-3 text-center text-xs text-slate-400">
+        © 2026 Chaiyaphum Technical College
+      </div>
+    </footer>
+  )
+}
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-100">
-      <header className="bg-white shadow-sm">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-3 px-4 py-2 text-sm text-slate-600">
-          <span>📞 044-812-076</span>
-          <span>✉️ admin@ccollege.ac.th</span>
-          <span>📍 260 หมู่ที่ 4 ต.ในเมือง อ.เมือง จ.ชัยภูมิ 36000</span>
-          <div className="ml-auto hidden gap-4 lg:flex">
-            {topLinks.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-5">
-          <div className="flex items-center gap-4">
-            <img
-              src="https://www.ccollege.net/wp-content/uploads/2025/11/Screenshot-2568-11-16-at-19.26.15-100x100.png"
-              alt="logo"
-              className="h-16 w-16 rounded-full border"
-            />
-            <div>
-              <h1 className="text-3xl font-bold text-sky-900">วิทยาลัยเทคนิคชัยภูมิ</h1>
-              <p className="text-sm text-slate-600">
-                สำนักงานคณะกรรมการการอาชีวศึกษา กระทรวงศึกษาธิการ
-              </p>
-            </div>
-          </div>
-          <div className="hidden gap-3 text-2xl text-slate-500 md:flex">
-            <span>📘</span>
-            <span>▶️</span>
-            <span>💬</span>
-            <span>🎵</span>
-          </div>
-        </div>
-
-        <nav className="bg-sky-700 text-white">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap gap-6 px-4 py-4 text-base font-medium">
-            {navItems.map((item) => (
-              <a key={item} href="#" className="hover:text-sky-200">
-                {item}
-              </a>
-            ))}
-          </div>
-        </nav>
-      </header>
-
-      <main className="mx-auto max-w-[1200px] px-4 pb-12 pt-6">
-        <section
-          className="relative min-h-[520px] overflow-hidden rounded-2xl bg-cover bg-center shadow-lg"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(15,23,42,.35), rgba(2,132,199,.2)), url('https://www.ccollege.net/wp-content/uploads/2026/02/national-champions-2569-3.jpg')",
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-black/45 to-transparent" />
-          <div className="relative flex min-h-[520px] items-end p-8 md:p-12">
-            <div className="max-w-2xl text-white">
-              <p className="mb-3 text-xl font-semibold text-amber-300">นักศึกษา</p>
-              <h2 className="mb-4 text-4xl font-extrabold leading-tight md:text-5xl">
-                แผนกวิชาตัวถังและสีรถยนต์
-                <br />
-                ชนะเลิศ ระดับชาติ
-              </h2>
-              <p className="text-lg text-slate-100">
-                ทักษะเทคโนโลยีอุตสาหกรรมตัวถังและสีรถยนต์ ระดับ ปวช.
-                การแข่งขันทักษะวิชาชีพและวิชาพื้นฐาน
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="mt-10">
-          <h3 className="text-3xl font-bold text-slate-900">ข่าวสารและกิจกรรม</h3>
-          <p className="mt-2 text-slate-600">
-            รวมข่าวประชาสัมพันธ์ กิจกรรมนักเรียน นักศึกษา และประกาศสำคัญของวิทยาลัย
-          </p>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {cards.map((card) => (
-              <article
-                key={card.title}
-                className="overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <img src={card.image} alt={card.title} className="h-48 w-full object-cover" />
-                <div className="p-4">
-                  <p className="text-sm text-slate-500">{card.date}</p>
-                  <h4 className="mt-2 text-lg font-semibold text-slate-900">{card.title}</h4>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      </main>
+    <div className="min-h-screen bg-[#f3f4f6]">
+      <TopBar />
+      <HeaderBrand />
+      <MainNav />
+      <Hero />
+      <NewsSection />
+      <Footer />
     </div>
   )
 }
